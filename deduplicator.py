@@ -52,3 +52,11 @@ def find_duplicates(folder: Path) -> tuple[list[DuplicateFile], list[str]]:
                 duplicates.append(DuplicateFile(duplicate, original, size, digest))
 
     return duplicates, errors
+
+def delete_duplicate(entry: DuplicateFile) -> None:
+    """Delete the duplicate after confirming both files still match."""
+    if hash_file(entry.original) != entry.digest:
+        raise OSError("File yang dipertahankan sudah berubah.")
+    if hash_file(entry.duplicate) != entry.digest:
+        raise OSError("File duplikat sudah berubah.")
+    entry.duplicate.unlink()
