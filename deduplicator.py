@@ -13,6 +13,7 @@ def hash_file(path: Path) -> str:
             digest.update(chunk)
     return digest.hexdigest()
 
+
 def find_duplicates(folder: Path) -> tuple[list[DuplicateFile], list[str]]:
     """Find files that have the same size and contents."""
     files_by_size: dict[int, list[Path]] = {}
@@ -52,6 +53,7 @@ def find_duplicates(folder: Path) -> tuple[list[DuplicateFile], list[str]]:
                 duplicates.append(DuplicateFile(duplicate, original, size, digest))
 
     return duplicates, errors
+
 
 def delete_duplicate(entry: DuplicateFile) -> None:
     """Delete the duplicate after confirming both files still match."""
